@@ -1367,27 +1367,6 @@
     color: var(--accent);
   }
 
-  .opt-price-pair {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1px;
-  }
-
-  .pair-row {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: rgba(102, 81, 86, 0.72);
-    line-height: 1.35;
-    white-space: nowrap;
-  }
-
-  .pair-row.is-on {
-    font-size: 13px;
-    font-weight: 800;
-    color: inherit;
-  }
-
   .remove-list {
     display: flex;
     flex-direction: column;
@@ -2073,15 +2052,7 @@
           <button type="button" class="seg-btn" data-teacher="gaeun" aria-pressed="false">가은 실장</button>
           <button type="button" class="seg-btn" data-teacher="yujin" aria-pressed="false">유진쌤</button>
         </div>
-        <p class="est-tiny">주희 원장 · 가은 실장은 기본 젤네일 +5,000원</p>
-      </div>
-
-      <div class="est-block">
-        <h3 class="est-head est-head-sm">회원 여부</h3>
-        <div class="seg-group seg-2" role="group" aria-label="회원 여부 선택">
-          <button type="button" class="seg-btn is-active" data-member="0" aria-pressed="true">비회원</button>
-          <button type="button" class="seg-btn" data-member="1" aria-pressed="false">회원</button>
-        </div>
+        <p class="est-tiny">원장·실장 지정 시 기본 젤네일 +5,000원 추가</p>
       </div>
 
       <label class="event-toggle" id="estEventCard">
@@ -2169,29 +2140,28 @@
             <span class="opt-name">선택 안 함</span>
             <span class="opt-price">0원</span>
           </button>
-          <button type="button" class="opt-btn" data-base="care" aria-pressed="false">
+          <button type="button" class="opt-btn" data-base="careMember" aria-pressed="false">
             <span class="radio-dot" aria-hidden="true"></span>
-            <span class="opt-name">케어 + 영양제</span>
-            <span class="opt-price opt-price-pair">
-              <span class="pair-row" data-tier="member">회원 20,000원</span>
-              <span class="pair-row" data-tier="non">비회원 23,000원</span>
-            </span>
+            <span class="opt-name">케어 + 영양제 (회원)</span>
+            <span class="opt-price">20,000원</span>
+          </button>
+          <button type="button" class="opt-btn" data-base="careNon" aria-pressed="false">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="opt-name">케어 + 영양제 (비회원)</span>
+            <span class="opt-price">23,000원</span>
           </button>
           <button type="button" class="opt-btn" data-base="gel" aria-pressed="false">
             <span class="radio-dot" aria-hidden="true"></span>
             <span class="opt-main">
               <span class="opt-name">기본 젤네일</span>
-              <span class="opt-sub" id="estGelSub">+5,000원 포함 (주희 원장)</span>
+              <span class="opt-sub" id="estGelSub">원장·실장 지정 +5,000원 포함</span>
             </span>
-            <span class="opt-price opt-price-pair">
-              <span class="pair-row" data-tier="member">회원 35,000원</span>
-              <span class="pair-row" data-tier="non">비회원 40,000원</span>
-            </span>
+            <span class="opt-price" id="estGelPrice">40,000원</span>
           </button>
           <button type="button" class="opt-btn" data-base="kids" aria-pressed="false">
             <span class="radio-dot" aria-hidden="true"></span>
             <span class="opt-name">키즈네일</span>
-            <span class="opt-price">회원·비회원 30,000원</span>
+            <span class="opt-price">30,000원</span>
           </button>
         </div>
         <button type="button" class="sub-check" id="estPedi" aria-pressed="false">
@@ -2208,14 +2178,24 @@
             <span class="opt-name">컬러 추가 (3개 이상)</span>
             <span class="opt-price">5,000원</span>
           </button>
-          <button type="button" class="opt-btn check-opt" data-artcheck="matte" aria-pressed="false">
-            <span class="check-box" aria-hidden="true">✓</span>
-            <span class="opt-name">무광 (10손)</span>
-            <span class="opt-price">10,000원</span>
-          </button>
         </div>
 
         <div class="step-list">
+        <div class="step-item" data-artstep="matte">
+          <div class="step-top">
+            <span class="step-name">무광</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 2,000원 · 10손 10,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="무광 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="무광 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="무광 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
         <div class="step-item" data-artstep="magnet">
           <div class="step-top">
             <span class="step-name">자석젤</span>
@@ -2397,7 +2377,7 @@
             <h3 class="receipt-title">⑤ 예상 견적</h3>
             <button type="button" class="receipt-reset" id="estReset">초기화</button>
           </div>
-          <p class="receipt-meta" id="estMeta">담당: 주희 원장 · 비회원 · 1월 이벤트: 미적용</p>
+          <p class="receipt-meta" id="estMeta">담당: 주희 원장 · 1월 이벤트: 미적용</p>
           <div class="r-lines" id="estLines"></div>
           <div class="r-total">
             <span>총 예상 금액</span>
@@ -2854,15 +2834,16 @@
           extra: { name: '연장·파츠·하드젤 제거', unit: 1000 }
         };
         var BASE = {
-          care: { name: '케어 + 영양제', member: 20000, non: 23000 },
-          gel: { name: '기본 젤네일', member: 30000, non: 35000, extra: true },
-          kids: { name: '키즈네일', member: 30000, non: 30000 }
+          careMember: { name: '케어 + 영양제 (회원)', amount: 20000 },
+          careNon: { name: '케어 + 영양제 (비회원)', amount: 23000 },
+          gel: { name: '기본 젤네일', amount: 35000, extra: true },
+          kids: { name: '키즈네일', amount: 30000 }
         };
         var ART_CHECK = {
-          color: { name: '컬러 추가 (3개 이상)', price: 5000 },
-          matte: { name: '무광 (10손)', price: 10000 }
+          color: { name: '컬러 추가 (3개 이상)', price: 5000 }
         };
         var ART_STEP = {
+          matte: { name: '무광', unit: 2000, cap: 10000 },
           magnet: { name: '자석젤', unit: 2000 },
           grad: { name: '그라데이션', unit: 2000 },
           french: { name: '프렌치', unit: 2000 },
@@ -2880,14 +2861,13 @@
 
         var state = {
           teacher: 'juhui',
-          member: false,
           event: false,
           remove: 'none',
           removeStep: { extra: 0 },
           base: 'none',
           pedi: false,
-          artCheck: { color: false, matte: false },
-          artStep: { magnet: 0, grad: 0, french: 0, powder: 0, sticker: 0, drawing: 0 },
+          artCheck: { color: false },
+          artStep: { matte: 0, magnet: 0, grad: 0, french: 0, powder: 0, sticker: 0, drawing: 0 },
           optStep: { wrap: 0, tipext: 0, gelext: 0, selfrepair: 0, otherrepair: 0 }
         };
 
@@ -2903,7 +2883,6 @@
 
         var el = {
           teacherBtns: toArray(panel.querySelectorAll('[data-teacher]')),
-          memberBtns: toArray(panel.querySelectorAll('[data-member]')),
           eventCard: document.getElementById('estEventCard'),
           eventCheck: document.getElementById('estEventCheck'),
           eventDesc: document.getElementById('estEventDesc'),
@@ -2914,6 +2893,7 @@
           baseTag: document.getElementById('estBaseTag'),
           baseNote: document.getElementById('estBaseNote'),
           gelSub: document.getElementById('estGelSub'),
+          gelPrice: document.getElementById('estGelPrice'),
           pedi: document.getElementById('estPedi'),
           artCheckBtns: toArray(panel.querySelectorAll('[data-artcheck]')),
           artRows: toArray(panel.querySelectorAll('[data-artstep]')),
@@ -2961,8 +2941,7 @@
           });
           if (!extEvent && state.base !== 'none') {
             r = BASE[state.base];
-            var baseAmt = state.member ? r.member : r.non;
-            if (r.extra) baseAmt += t.extra;
+            var baseAmt = r.amount + (r.extra ? t.extra : 0);
             main.push({ label: r.name, amount: baseAmt });
           }
           if (state.pedi) main.push({ label: '페디', amount: 10000 });
@@ -2979,7 +2958,7 @@
             var c = state.artStep[k];
             if (c > 0) {
               var d = ART_STEP[k];
-              var amt = d.unit * c;
+              var amt = d.cap ? Math.min(d.unit * c, d.cap) : d.unit * c;
               art.push({ label: d.name + ' ' + c + (d.approx ? '개' : '손'), amount: amt, approx: !!d.approx });
               artTotal += amt;
               if (d.approx) { artApprox = true; approx = true; }
@@ -3021,12 +3000,6 @@
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
             b.classList.toggle('is-active', on);
           });
-          el.memberBtns.forEach(function (b) {
-            var on = (b.getAttribute('data-member') === '1') === state.member;
-            b.setAttribute('aria-pressed', on ? 'true' : 'false');
-            b.classList.toggle('is-active', on);
-          });
-
           el.eventCheck.checked = state.event;
           el.eventCard.classList.toggle('is-on', state.event);
           el.eventDesc.textContent = t.eventDesc;
@@ -3054,24 +3027,13 @@
             b.classList.toggle('is-active', on);
           });
 
-          toArray(panel.querySelectorAll('.opt-price-pair')).forEach(function (pair) {
-            toArray(pair.querySelectorAll('.pair-row')).forEach(function (pr) {
-              var tier = pr.getAttribute('data-tier');
-              if (tier) pr.classList.toggle('is-on', tier === (state.member ? 'member' : 'non'));
-            });
-          });
-          var carePair = panel.querySelector('[data-base="care"] .opt-price-pair');
-          if (carePair) {
-            carePair.querySelector('[data-tier="member"]').textContent = '회원 ' + comma(BASE.care.member) + '원';
-            carePair.querySelector('[data-tier="non"]').textContent = '비회원 ' + comma(BASE.care.non) + '원';
+          if (el.gelPrice) el.gelPrice.textContent = comma(BASE.gel.amount + t.extra) + '원';
+          if (el.gelSub) {
+            el.gelSub.hidden = false;
+            el.gelSub.textContent = t.extra > 0
+              ? '원장·실장 지정 +' + comma(t.extra) + '원 포함'
+              : '원장·실장 지정 시 +5,000원 추가';
           }
-          var gelPair = panel.querySelector('[data-base="gel"] .opt-price-pair');
-          if (gelPair) {
-            gelPair.querySelector('[data-tier="member"]').textContent = '회원 ' + comma(BASE.gel.member + t.extra) + '원';
-            gelPair.querySelector('[data-tier="non"]').textContent = '비회원 ' + comma(BASE.gel.non + t.extra) + '원';
-          }
-          el.gelSub.hidden = !(t.extra > 0);
-          el.gelSub.textContent = '+' + comma(t.extra) + '원 포함 (' + t.name + ')';
 
           el.pedi.setAttribute('aria-pressed', state.pedi ? 'true' : 'false');
 
@@ -3094,8 +3056,9 @@
             var k = row.getAttribute('data-artstep');
             var d = ART_STEP[k];
             var c = state.artStep[k];
+            var amt = d.cap ? Math.min(d.unit * c, d.cap) : d.unit * c;
             row.querySelector('.step-count').textContent = c;
-            row.querySelector('.step-amt').textContent = won(d.unit * c, !!d.approx && c > 0);
+            row.querySelector('.step-amt').textContent = won(amt, !!d.approx && c > 0);
             row.classList.toggle('has-count', c > 0);
           });
 
@@ -3115,7 +3078,7 @@
 
           // Receipt
           var res = compute();
-          el.meta.textContent = '담당: ' + t.name + ' · ' + (state.member ? '회원' : '비회원') + ' · 1월 이벤트: ' + (state.event ? t.eventDesc : '미적용');
+          el.meta.textContent = '담당: ' + t.name + ' · 1월 이벤트: ' + (state.event ? t.eventDesc : '미적용');
 
           el.lines.textContent = '';
           var addLine = function (label, amountText, cls) {
@@ -3158,7 +3121,6 @@
 
           var lines = [];
           lines.push('담당: ' + t.name);
-          lines.push('회원: ' + (state.member ? '회원' : '비회원'));
           lines.push('1월 이벤트: ' + (state.event ? t.eventDesc : '미적용'));
           lines.push('항목: ' + (picked.length ? picked.join(' / ') : '없음'));
           if (res.artTotal > 0) lines.push('아트 소계: ' + won(res.artTotal, res.artApprox));
@@ -3173,12 +3135,6 @@
         el.teacherBtns.forEach(function (b) {
           b.addEventListener('click', function () {
             state.teacher = b.getAttribute('data-teacher');
-            render();
-          });
-        });
-        el.memberBtns.forEach(function (b) {
-          b.addEventListener('click', function () {
-            state.member = b.getAttribute('data-member') === '1';
             render();
           });
         });
@@ -3230,7 +3186,6 @@
 
         el.reset.addEventListener('click', function () {
           state.teacher = 'juhui';
-          state.member = false;
           state.event = false;
           state.remove = 'none';
           state.removeStep.extra = 0;
