@@ -2996,8 +2996,8 @@
             if (c > 0) {
               var d = ART_STEP[k];
               var amt = d.cap ? Math.min(d.unit * c, d.cap) : d.unit * c;
-              // 가은 실장 아트 10% 이벤트: 자석젤·그라데이션·프렌치·파우더는 정확히 10손일 때 세트 정가(할인 제외)
-              var excluded = pct === 10 && d.no10 && c === 10;
+              // 아트 할인 이벤트(가은 10%·유진 20%): 자석젤·그라데이션·프렌치·파우더는 정확히 10손일 때 세트 정가(할인 제외)
+              var excluded = pct > 0 && d.no10 && c === 10;
               art.push({ label: d.name + ' ' + c + (d.approx ? '개' : '손'), amount: amt, approx: !!d.approx, excluded: excluded });
               artTotal += amt;
               if (excluded) {
@@ -3104,7 +3104,7 @@
             var d = ART_STEP[k];
             var c = state.artStep[k];
             var amt = d.cap ? Math.min(d.unit * c, d.cap) : d.unit * c;
-            var excl = artPct === 10 && !!d.no10 && c === 10;
+            var excl = artPct > 0 && !!d.no10 && c === 10;
             row.querySelector('.step-count').textContent = c;
             row.querySelector('.step-amt').textContent = won(amt, !!d.approx && c > 0);
             row.classList.toggle('has-count', c > 0);
@@ -3155,7 +3155,7 @@
           if (res.discount > 0) {
             addLine('1월 이벤트 할인 (아트 ' + res.pct + '%)', '−' + won(res.discount, res.eligibleApprox), 'r-discount');
           } else if (res.pct > 0 && res.hasExcluded) {
-            addLine('1월 이벤트 할인 (아트 ' + res.pct + '%)', '0원 (10손 정가 제외)', 'r-discount r-discount-zero');
+            addLine('1월 이벤트 할인 (아트 ' + res.pct + '%)', '0원 (10손 정가·할인 제외)', 'r-discount r-discount-zero');
           }
 
           if (!el.lines.children.length) {
@@ -3182,7 +3182,7 @@
           if (res.artTotal > 0) lines.push('아트 소계: ' + won(res.artTotal, res.artApprox));
           if (res.hasExcluded) lines.push('할인 대상 아트: ' + won(res.eligibleArt, res.eligibleApprox));
           if (res.discount > 0) lines.push('할인: 아트 ' + res.pct + '% −' + won(res.discount, res.eligibleApprox));
-          else if (res.pct > 0 && res.hasExcluded) lines.push('할인: 아트 ' + res.pct + '% 0원 (10손 정가 제외)');
+          else if (res.pct > 0 && res.hasExcluded) lines.push('할인: 아트 ' + res.pct + '% 0원 (10손 정가·할인 제외)');
           lines.push('예상 금액: ' + totalText);
           lines.push('※ 현금가 기준 · 실제 아트 난이도 및 파츠 크기에 따라 달라질 수 있습니다.');
           el.summary.value = lines.join('\n');
