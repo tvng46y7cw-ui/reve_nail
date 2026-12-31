@@ -1602,20 +1602,24 @@
 
   .step-bottom {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px 8px;
     margin-top: 4px;
   }
 
   .step-unit {
+    min-width: 0;
     font-size: 12px;
     color: var(--ink-muted);
+    line-height: 1.4;
     white-space: nowrap;
   }
 
   .step-ctrl {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 4px;
     margin-left: auto;
@@ -1876,6 +1880,38 @@
 
   .receipt .link-stack {
     margin-top: 12px;
+  }
+
+  .est-book-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 12px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #fff8f3;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    text-align: center;
+    word-break: keep-all;
+    box-shadow: 0 8px 18px rgba(109, 31, 48, 0.24);
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+
+  .est-book-btn:active {
+    transform: scale(0.98);
+    opacity: 0.94;
+  }
+
+  .est-book-btn:focus-visible {
+    outline: 2px solid rgba(109, 31, 48, 0.55);
+    outline-offset: 2px;
   }
 
   /* Sticky estimate total bar */
@@ -2493,9 +2529,9 @@
           </div>
           <div class="r-summary-label">문의 요약 <small>길게 눌러 복사</small></div>
           <textarea class="r-summary" id="estSummary" rows="6" readonly aria-label="문의 요약 (길게 눌러 복사)"></textarea>
+          <a class="est-book-btn" id="estBook" href="https://m.place.naver.com/nailshop/1684604499/stylist?entry=pll" target="_blank" rel="noopener">주희 원장 네이버 예약 바로가기 →</a>
           <p class="receipt-note">※ 현금가 기준 · 실제 아트 난이도 및 파츠 크기에 따라 최종 금액이 달라질 수 있습니다.</p>
           <div class="link-stack">
-            <a class="full-btn dark" href="https://m.place.naver.com/nailshop/1684604499/stylist?entry=pll" target="_blank" rel="noopener">네이버 예약 바로가기</a>
             <a class="full-btn soft" href="https://talk.naver.com/wymsbib" target="_blank" rel="noopener">네이버 톡톡 문의하기</a>
           </div>
         </div>
@@ -2927,10 +2963,11 @@
         var panel = document.getElementById('panel-estimate');
         if (!panel) return;
 
+        var DEFAULT_BOOKING = 'https://m.place.naver.com/nailshop/1684604499/stylist?entry=pll';
         var TEACHERS = {
-          juhui: { name: '주희 원장', extra: 5000, eventType: 'ext', eventDesc: '열손연장 6만원 (첫방문 고객)' },
-          gaeun: { name: '가은 실장', extra: 5000, eventType: 'ext10', eventDesc: '열손연장 6만원 + 아트 10% 할인' },
-          yujin: { name: '유진쌤', extra: 0, eventType: 'art20', eventDesc: '아트 20% 할인' }
+          juhui: { name: '주희 원장', extra: 5000, eventType: 'ext', eventDesc: '열손연장 6만원 (첫방문 고객)', booking: 'https://m.booking.naver.com/booking/13/bizes/1356804/items/6555694?tab=book&theme=place' },
+          gaeun: { name: '가은 실장', extra: 5000, eventType: 'ext10', eventDesc: '열손연장 6만원 + 아트 10% 할인', booking: 'https://m.booking.naver.com/booking/13/bizes/1356804/items/7707425?tab=book&theme=place' },
+          yujin: { name: '유진쌤', extra: 0, eventType: 'art20', eventDesc: '아트 20% 할인', booking: 'https://m.booking.naver.com/booking/13/bizes/1356804/items/7143654?tab=book&theme=place' }
         };
         var REMOVE = {
           'self-with': { label: '자샵 제거 (젤 시술 시)', amount: 5000 },
@@ -3012,6 +3049,7 @@
           lines: document.getElementById('estLines'),
           total: document.getElementById('estTotal'),
           summary: document.getElementById('estSummary'),
+          book: document.getElementById('estBook'),
           barTotal: document.getElementById('estBarTotal'),
           reset: document.getElementById('estReset'),
           barView: document.getElementById('estBarView'),
@@ -3186,6 +3224,10 @@
           // Receipt
           var res = compute();
           el.meta.textContent = '담당: ' + t.name + ' · 1월 이벤트: ' + (state.event ? t.eventDesc : '미적용');
+          if (el.book) {
+            el.book.href = t.booking || DEFAULT_BOOKING;
+            el.book.textContent = t.name + ' 네이버 예약 바로가기 →';
+          }
 
           el.lines.textContent = '';
           var addLine = function (label, amountText, cls) {
