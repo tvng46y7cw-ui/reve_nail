@@ -171,7 +171,7 @@
     flex-shrink: 0;
   }
 
-  /* Horizontally scrollable Tab Bar (7 tabs, one line) */
+  /* Horizontally scrollable Tab Bar (9 tabs, one line) */
   .tabs-wrap {
     position: sticky;
     top: 8px;
@@ -1047,9 +1047,815 @@
     color: rgba(248, 238, 228, 0.68);
   }
 
+
+  /* Self estimate (셀프 견적) */
+  [hidden] {
+    display: none !important;
+  }
+
+  .est-block {
+    margin-top: 16px;
+  }
+
+  .est-block.est-rule {
+    padding-top: 16px;
+    border-top: 1px dashed rgba(35, 23, 25, 0.16);
+  }
+
+  .est-head {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .est-head-sm {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin-bottom: 7px;
+  }
+
+  .est-hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0;
+  }
+
+  .est-tiny {
+    margin: 6px 2px 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .est-note {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(109, 31, 48, 0.18);
+    font-size: 12.5px;
+    color: #4b1521;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .seg-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    padding: 5px;
+    border-radius: 15px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+  }
+
+  .seg-group.seg-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seg-btn {
+    min-height: 46px;
+    padding: 8px 6px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  }
+
+  .seg-btn:active {
+    transform: scale(0.97);
+  }
+
+  .seg-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff8f3;
+    box-shadow: 0 4px 12px rgba(109, 31, 48, 0.26);
+  }
+
+  .event-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 13px 14px;
+    border-radius: var(--radius-md);
+    background: #fffdfb;
+    border: 1px solid rgba(109, 31, 48, 0.2);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .event-toggle.is-on {
+    background: var(--accent-soft);
+    border-color: rgba(109, 31, 48, 0.42);
+    box-shadow: 0 6px 16px rgba(109, 31, 48, 0.12);
+  }
+
+  .event-toggle-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .event-toggle-box {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 2px solid #bca9ad;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: transparent;
+    font-size: 14px;
+    font-weight: 800;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .event-toggle.is-on .event-toggle-box {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff8f3;
+  }
+
+  .event-toggle-input:focus-visible ~ .event-toggle-box {
+    outline: 2px solid rgba(109, 31, 48, 0.55);
+    outline-offset: 2px;
+  }
+
+  .event-toggle-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .event-toggle-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .event-toggle.is-on .event-toggle-title {
+    color: var(--accent);
+  }
+
+  .event-toggle-desc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+
+  .event-toggle.is-on .event-toggle-desc {
+    color: #4b1521;
+  }
+
+  .est-event-cond {
+    margin: 8px 2px 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #fffdfb;
+    color: var(--ink);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  }
+
+  .opt-btn:active {
+    transform: scale(0.985);
+  }
+
+  .opt-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: rgba(109, 31, 48, 0.45);
+    box-shadow: inset 0 0 0 1px rgba(109, 31, 48, 0.18);
+  }
+
+  .opt-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+    background: var(--surface-soft);
+  }
+
+  .opt-btn:disabled:active {
+    transform: none;
+  }
+
+  .opt-btn .check-box {
+    width: 22px;
+    height: 22px;
+  }
+
+  .opt-btn[aria-pressed="true"] .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff8f3;
+  }
+
+  .radio-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #bca9ad;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease;
+  }
+
+  .radio-dot::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background 0.15s ease;
+  }
+
+  .opt-btn[aria-pressed="true"] .radio-dot {
+    border-color: var(--accent);
+  }
+
+  .opt-btn[aria-pressed="true"] .radio-dot::after {
+    background: var(--accent);
+  }
+
+  .opt-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .opt-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .opt-main .opt-name {
+    flex: 0 0 auto;
+  }
+
+  .opt-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.35;
+  }
+
+  .opt-btn[aria-pressed="true"] .opt-name {
+    color: #4b1521;
+    font-weight: 700;
+  }
+
+  .opt-price {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .opt-btn[aria-pressed="true"] .opt-price {
+    color: var(--accent);
+  }
+
+  .opt-price-pair {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+  }
+
+  .pair-row {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: rgba(102, 81, 86, 0.72);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .pair-row.is-on {
+    font-size: 13px;
+    font-weight: 800;
+    color: inherit;
+  }
+
+  .sub-check {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 10px 13px;
+    border-radius: 14px;
+    border: 1px dashed rgba(109, 31, 48, 0.28);
+    background: #fffdfb;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+
+  .sub-check:active {
+    transform: scale(0.985);
+  }
+
+  .sub-check small {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .sub-check[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-style: solid;
+    border-color: rgba(109, 31, 48, 0.45);
+    color: #4b1521;
+  }
+
+  .sub-check[aria-pressed="true"] small {
+    color: var(--accent);
+  }
+
+  .sub-check[aria-pressed="true"] .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff8f3;
+  }
+
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opt-list + .step-list {
+    margin-top: 8px;
+  }
+
+  .step-item {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #fffdfb;
+    border: 1px solid var(--line);
+    transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+
+  .step-item.has-count {
+    border-color: rgba(109, 31, 48, 0.4);
+    background: #fffbf8;
+  }
+
+  .step-item.is-blocked {
+    opacity: 0.55;
+    background: var(--surface-soft);
+  }
+
+  .step-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .step-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .step-amt {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: rgba(102, 81, 86, 0.7);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-item.has-count .step-amt {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .step-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .step-unit {
+    font-size: 12px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .step-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .step-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(109, 31, 48, 0.22);
+    background: #ffffff;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.12s ease;
+  }
+
+  .step-btn:active {
+    transform: scale(0.94);
+    background: var(--accent-soft);
+  }
+
+  .step-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .step-count {
+    min-width: 26px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-quick {
+    min-height: 44px;
+    padding: 0 10px;
+    margin-left: 2px;
+    border-radius: 12px;
+    border: 1px solid rgba(109, 31, 48, 0.22);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+
+  .step-quick:active {
+    transform: scale(0.95);
+  }
+
+  .step-quick:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  /* Receipt card */
+  .receipt {
+    padding: 18px 15px 16px;
+    border-radius: 20px;
+    background: #fffdfb;
+    border: 1px solid rgba(201, 169, 132, 0.6);
+    box-shadow: 0 12px 26px rgba(35, 23, 25, 0.1);
+    scroll-margin-top: 74px;
+  }
+
+  .receipt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .receipt-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .receipt-reset {
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(109, 31, 48, 0.25);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+
+  .receipt-reset:active {
+    transform: scale(0.96);
+  }
+
+  .receipt-meta {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .r-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px 0;
+    border-top: 1px dashed rgba(35, 23, 25, 0.18);
+    border-bottom: 1px dashed rgba(35, 23, 25, 0.18);
+  }
+
+  .r-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+
+  .r-label {
+    color: var(--ink);
+    font-weight: 500;
+    word-break: keep-all;
+  }
+
+  .r-amt {
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .r-line.r-sub {
+    padding-top: 6px;
+    border-top: 1px dotted rgba(35, 23, 25, 0.14);
+  }
+
+  .r-line.r-sub .r-label,
+  .r-line.r-sub .r-amt {
+    font-size: 12.8px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .r-line.r-event .r-label {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .r-line.r-event .r-amt {
+    color: var(--accent);
+  }
+
+  .r-line.r-discount .r-label,
+  .r-line.r-discount .r-amt {
+    color: var(--ok);
+    font-weight: 800;
+  }
+
+  .r-empty {
+    padding: 4px 0;
+    text-align: center;
+    font-size: 12.8px;
+    color: var(--ink-muted);
+  }
+
+  .r-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0 2px;
+  }
+
+  .r-total span {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .r-total strong {
+    font-family: "Bodoni Moda", "Pretendard", Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .r-summary-label {
+    margin: 12px 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .r-summary-label small {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .r-summary {
+    display: block;
+    width: 100%;
+    min-height: 96px;
+    padding: 12px 13px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    border: 1px dashed rgba(109, 31, 48, 0.3);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: none;
+    overflow: hidden;
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  .r-summary:focus {
+    outline: 2px solid rgba(109, 31, 48, 0.35);
+    outline-offset: 1px;
+  }
+
+  .receipt-note {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  .receipt .link-stack {
+    margin-top: 12px;
+  }
+
+  /* Sticky estimate total bar */
+  .est-bar {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+    background: rgba(26, 6, 11, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--gold-line);
+    box-shadow: 0 -10px 26px rgba(14, 2, 6, 0.35);
+  }
+
+  body.estimate-open .est-bar {
+    display: block;
+  }
+
+  body.estimate-open .wrap {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+
+  .est-bar-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .est-bar-total {
+    min-width: 0;
+  }
+
+  .est-bar-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #ebd8c2;
+    letter-spacing: 0.01em;
+  }
+
+  .est-bar-total strong {
+    display: block;
+    font-family: "Bodoni Moda", "Pretendard", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff8f0;
+    line-height: 1.25;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .est-bar-btn {
+    min-height: 46px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, #d8bc99 0%, #bf986d 100%);
+    color: #240d13;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+
+  .est-bar-btn:active {
+    transform: scale(0.96);
+  }
+
   @media (min-width: 680px) {
     .wrap {
       padding: 28px 20px calc(48px + env(safe-area-inset-bottom));
+    }
+    .opt-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .step-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
     .hero-media {
       aspect-ratio: 21 / 9;
@@ -1126,6 +1932,7 @@
       <nav class="tabs" id="tabsNav" role="tablist" aria-label="안내 메뉴">
         <button class="tab-btn" type="button" role="tab" id="tab-event" aria-controls="panel-event" aria-selected="true" data-tab="event">1월 이벤트</button>
         <button class="tab-btn" type="button" role="tab" id="tab-price" aria-controls="panel-price" aria-selected="false" tabindex="-1" data-tab="price">가격표</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-estimate" aria-controls="panel-estimate" aria-selected="false" tabindex="-1" data-tab="estimate">셀프 견적</button>
         <button class="tab-btn" type="button" role="tab" id="tab-before" aria-controls="panel-before" aria-selected="false" tabindex="-1" data-tab="before">시술 전</button>
         <button class="tab-btn" type="button" role="tab" id="tab-after" aria-controls="panel-after" aria-selected="false" tabindex="-1" data-tab="after">시술 후</button>
         <button class="tab-btn" type="button" role="tab" id="tab-deposit" aria-controls="panel-deposit" aria-selected="false" tabindex="-1" data-tab="deposit">예약금 안내</button>
@@ -1193,6 +2000,374 @@
 
       <div class="link-stack">
         <a class="full-btn dark" href="https://m.place.naver.com/nailshop/1684604499/stylist?entry=pll" target="_blank" rel="noopener">네이버 예약 바로가기</a>
+      </div>
+    </section>
+
+    <!-- Tab 3: 셀프 견적 -->
+    <section class="panel" id="panel-estimate" role="tabpanel" aria-labelledby="tab-estimate">
+      <h2 class="panel-title">셀프 견적</h2>
+      <p class="panel-sub">담당 쌤과 원하는 시술을 골라 보시면 예상 금액을 바로 계산해 드려요. (현금가 기준)</p>
+
+      <div class="est-block">
+        <h3 class="est-head est-head-sm">담당 선생님</h3>
+        <div class="seg-group" role="group" aria-label="담당 선생님 선택">
+          <button type="button" class="seg-btn is-active" data-teacher="juhui" aria-pressed="true">주희 원장</button>
+          <button type="button" class="seg-btn" data-teacher="gaeun" aria-pressed="false">가은 실장</button>
+          <button type="button" class="seg-btn" data-teacher="yujin" aria-pressed="false">유진쌤</button>
+        </div>
+        <p class="est-tiny">주희 원장 · 가은 실장은 기본 젤네일 +5,000원</p>
+      </div>
+
+      <div class="est-block">
+        <h3 class="est-head est-head-sm">회원 여부</h3>
+        <div class="seg-group seg-2" role="group" aria-label="회원 여부 선택">
+          <button type="button" class="seg-btn is-active" data-member="0" aria-pressed="true">비회원</button>
+          <button type="button" class="seg-btn" data-member="1" aria-pressed="false">회원</button>
+        </div>
+      </div>
+
+      <label class="event-toggle" id="estEventCard">
+        <input type="checkbox" class="event-toggle-input" id="estEventCheck">
+        <span class="event-toggle-box" aria-hidden="true">✓</span>
+        <span class="event-toggle-body">
+          <span class="event-toggle-title">✨ 1월 이벤트 적용</span>
+          <span class="event-toggle-desc" id="estEventDesc">열손연장 6만원 (첫방문 고객)</span>
+        </span>
+      </label>
+      <p class="est-event-cond">※ 현금가 · 네이버예약 · 포토리뷰 필수</p>
+
+      <div class="est-block est-rule">
+        <h3 class="est-head">① 제거</h3>
+        <div class="opt-list" id="estRemoveList">
+          <button type="button" class="opt-btn is-active" data-remove="none" aria-pressed="true">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="opt-name">없음</span>
+            <span class="opt-price">0원</span>
+          </button>
+          <button type="button" class="opt-btn" data-remove="self" aria-pressed="false">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="opt-name">자샵 제거</span>
+            <span class="opt-price opt-price-pair">
+              <span class="pair-row" data-tier="member">회원 5,000원</span>
+              <span class="pair-row" data-tier="non">비회원 10,000원</span>
+            </span>
+          </button>
+          <button type="button" class="opt-btn" data-remove="other" aria-pressed="false">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="opt-name">타샵 제거</span>
+            <span class="opt-price opt-price-pair">
+              <span class="pair-row" data-tier="member">회원 10,000원</span>
+              <span class="pair-row" data-tier="non">비회원 15,000원</span>
+            </span>
+          </button>
+        </div>
+        <button type="button" class="sub-check" id="estRemoveExtra" aria-pressed="false">
+          <span class="check-box" aria-hidden="true">✓</span>
+          <span class="sub-check-text">연장·파츠·하드젤 제거 추가금 <small>(+5,000원~)</small></span>
+        </button>
+      </div>
+
+      <div class="est-block est-rule">
+        <h3 class="est-head">② 기본 시술 <span class="tag" id="estBaseTag" hidden>연장 이벤트 포함</span></h3>
+        <p class="est-note" id="estBaseNote" hidden>1월 열손연장 이벤트에 기본 젤이 포함되어 있어요. 기본 시술은 ‘연장 이벤트 포함’으로 계산되며, 기본 젤·케어를 따로 고르지 않으셔도 돼요.</p>
+        <div class="opt-list" id="estBaseList">
+          <button type="button" class="opt-btn is-active" data-base="none" aria-pressed="true">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="opt-name">선택 안 함</span>
+            <span class="opt-price">0원</span>
+          </button>
+          <button type="button" class="opt-btn" data-base="care" aria-pressed="false">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="opt-name">케어 + 영양제</span>
+            <span class="opt-price opt-price-pair">
+              <span class="pair-row" data-tier="member">회원 20,000원</span>
+              <span class="pair-row" data-tier="non">비회원 23,000원</span>
+            </span>
+          </button>
+          <button type="button" class="opt-btn" data-base="gel" aria-pressed="false">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="opt-main">
+              <span class="opt-name">기본 젤네일</span>
+              <span class="opt-sub" id="estGelSub">+5,000원 포함 (주희 원장)</span>
+            </span>
+            <span class="opt-price opt-price-pair">
+              <span class="pair-row" data-tier="member">회원 35,000원</span>
+              <span class="pair-row" data-tier="non">비회원 40,000원</span>
+            </span>
+          </button>
+          <button type="button" class="opt-btn" data-base="kids" aria-pressed="false">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="opt-name">키즈네일</span>
+            <span class="opt-price">회원·비회원 20,000원</span>
+          </button>
+        </div>
+        <button type="button" class="sub-check" id="estPedi" aria-pressed="false">
+          <span class="check-box" aria-hidden="true">✓</span>
+          <span class="sub-check-text">페디 <small>(+10,000원)</small></span>
+        </button>
+      </div>
+
+      <div class="est-block est-rule">
+        <h3 class="est-head">③ 아트 <span class="est-hint">중첩 가능 · 아트 소계에 합산</span></h3>
+        <div class="opt-list">
+          <button type="button" class="opt-btn check-opt" data-artcheck="color" aria-pressed="false">
+            <span class="check-box" aria-hidden="true">✓</span>
+            <span class="opt-name">컬러 추가 (3개 이상)</span>
+            <span class="opt-price">5,000원</span>
+          </button>
+          <button type="button" class="opt-btn check-opt" data-artcheck="basecoat" aria-pressed="false">
+            <span class="check-box" aria-hidden="true">✓</span>
+            <span class="opt-name">베이스 바탕 추가</span>
+            <span class="opt-price">5,000원</span>
+          </button>
+          <button type="button" class="opt-btn check-opt" data-artcheck="matte" aria-pressed="false">
+            <span class="check-box" aria-hidden="true">✓</span>
+            <span class="opt-name">무광 (10손)</span>
+            <span class="opt-price">10,000원</span>
+          </button>
+        </div>
+
+        <div class="step-list">
+        <div class="step-item" data-artstep="magnet">
+          <div class="step-top">
+            <span class="step-name">자석젤</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 2,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="자석젤 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="자석젤 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="자석젤 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-artstep="grad">
+          <div class="step-top">
+            <span class="step-name">그라데이션</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 2,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="그라데이션 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="그라데이션 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="그라데이션 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-artstep="french">
+          <div class="step-top">
+            <span class="step-name">프렌치</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 2,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="프렌치 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="프렌치 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="프렌치 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-artstep="powder">
+          <div class="step-top">
+            <span class="step-name">파우더</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 3,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="파우더 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="파우더 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="파우더 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-artstep="glitter">
+          <div class="step-top">
+            <span class="step-name">글리터 그라데이션</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 2,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="글리터 그라데이션 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="글리터 그라데이션 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="글리터 그라데이션 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-artstep="snow">
+          <div class="step-top">
+            <span class="step-name">눈꽃 아트</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">손당 3,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="눈꽃 아트 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="눈꽃 아트 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="눈꽃 아트 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-artstep="partsline">
+          <div class="step-top">
+            <span class="step-name">파츠 라인</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">손당 6,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="파츠 라인 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="파츠 라인 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="파츠 라인 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-artstep="sticker">
+          <div class="step-top">
+            <span class="step-name">스티커 · 파츠</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 1,000원~</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="스티커 · 파츠 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="스티커 · 파츠 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="스티커 · 파츠 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-artstep="drawing">
+          <div class="step-top">
+            <span class="step-name">드로잉</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 3,000원~</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="드로잉 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="드로잉 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="드로잉 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="est-block est-rule">
+        <h3 class="est-head">④ 옵션 <span class="est-hint">연장 · 랩핑 · 리페어</span></h3>
+        <p class="est-note" id="estOptNote" hidden>열손연장 이벤트 적용 중 — 중복 적용을 막기 위해 팁연장 · 젤연장 수량은 0으로 초기화했어요.</p>
+        <div class="step-list">
+        <div class="step-item" data-optstep="wrap">
+          <div class="step-top">
+            <span class="step-name">랩핑</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 5,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="랩핑 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="랩핑 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="랩핑 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-optstep="tipext">
+          <div class="step-top">
+            <span class="step-name">팁연장</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 10,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="팁연장 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="팁연장 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="팁연장 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-optstep="gelext">
+          <div class="step-top">
+            <span class="step-name">젤연장</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 12,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="젤연장 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="젤연장 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="젤연장 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-optstep="selfrepair">
+          <div class="step-top">
+            <span class="step-name">자샵 연장 리페어</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 1,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="자샵 연장 리페어 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="자샵 연장 리페어 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="자샵 연장 리페어 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-optstep="otherrepair">
+          <div class="step-top">
+            <span class="step-name">타샵 연장 리페어</span>
+            <span class="step-amt">0원</span>
+          </div>
+          <div class="step-bottom">
+            <span class="step-unit">개당 3,000원</span>
+            <div class="step-ctrl">
+              <button type="button" class="step-btn" data-step="-1" aria-label="타샵 연장 리페어 빼기">−</button>
+              <span class="step-count">0</span>
+              <button type="button" class="step-btn" data-step="1" aria-label="타샵 연장 리페어 더하기">+</button>
+              <button type="button" class="step-quick" data-step="max" aria-label="타샵 연장 리페어 10손으로 채우기">10손</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="est-block est-rule">
+        <div class="receipt" id="estReceipt">
+          <div class="receipt-head">
+            <h3 class="receipt-title">⑤ 예상 견적</h3>
+            <button type="button" class="receipt-reset" id="estReset">초기화</button>
+          </div>
+          <p class="receipt-meta" id="estMeta">담당: 주희 원장 · 비회원 · 1월 이벤트: 미적용</p>
+          <div class="r-lines" id="estLines"></div>
+          <div class="r-total">
+            <span>총 예상 금액</span>
+            <strong id="estTotal">0원</strong>
+          </div>
+          <div class="r-summary-label">문의 요약 <small>길게 눌러 복사</small></div>
+          <textarea class="r-summary" id="estSummary" rows="6" readonly aria-label="문의 요약 (길게 눌러 복사)"></textarea>
+          <p class="receipt-note">※ 현금가 기준 · 실제 아트 난이도 및 파츠 크기에 따라 최종 금액이 달라질 수 있습니다.</p>
+          <div class="link-stack">
+            <a class="full-btn dark" href="https://m.place.naver.com/nailshop/1684604499/stylist?entry=pll" target="_blank" rel="noopener">네이버 예약 바로가기</a>
+            <a class="full-btn soft" href="https://talk.naver.com/wymsbib" target="_blank" rel="noopener">네이버 톡톡 문의하기</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1485,6 +2660,16 @@
     <p class="footer-note">REVE NAIL · 울산 중구 약사동</p>
   </main>
 
+  <div class="est-bar" id="estBar" aria-hidden="true">
+    <div class="est-bar-inner">
+      <div class="est-bar-total">
+        <span class="est-bar-label">총 예상 금액</span>
+        <strong id="estBarTotal">0원</strong>
+      </div>
+      <button type="button" class="est-bar-btn" id="estBarView">내역 보기</button>
+    </div>
+  </div>
+
   <script>
     (function () {
       var tabsNav = document.getElementById('tabsNav');
@@ -1493,6 +2678,7 @@
       var panels = {
         event: document.getElementById('panel-event'),
         price: document.getElementById('panel-price'),
+        estimate: document.getElementById('panel-estimate'),
         before: document.getElementById('panel-before'),
         after: document.getElementById('panel-after'),
         deposit: document.getElementById('panel-deposit'),
@@ -1500,6 +2686,8 @@
         membership: document.getElementById('panel-membership'),
         store: document.getElementById('panel-store')
       };
+
+      var estRenderEstimate = null;
 
       function updateEdgeHints() {
         if (!tabsNav || !tabsWrap) return;
@@ -1529,6 +2717,11 @@
         Object.keys(panels).forEach(function (key) {
           panels[key].classList.toggle('active', key === name);
         });
+        var isEstimate = name === 'estimate';
+        document.body.classList.toggle('estimate-open', isEstimate);
+        var estBarEl = document.getElementById('estBar');
+        if (estBarEl) estBarEl.setAttribute('aria-hidden', isEstimate ? 'false' : 'true');
+        if (isEstimate && estRenderEstimate) estRenderEstimate();
         centerTab(document.querySelector('.tab-btn[data-tab="' + name + '"]'));
       }
 
@@ -1597,6 +2790,418 @@
         });
       });
       updateProgress();
+
+      // ===== Self estimate (셀프 견적) =====
+      (function initEstimate() {
+        var panel = document.getElementById('panel-estimate');
+        if (!panel) return;
+
+        var TEACHERS = {
+          juhui: { name: '주희 원장', extra: 5000, eventType: 'ext', eventDesc: '열손연장 6만원 (첫방문 고객)' },
+          gaeun: { name: '가은 실장', extra: 5000, eventType: 'ext10', eventDesc: '열손연장 6만원 + 아트 10% 할인' },
+          yujin: { name: '유진쌤', extra: 0, eventType: 'art20', eventDesc: '아트 20% 할인' }
+        };
+        var REMOVE = {
+          self: { name: '자샵 제거', member: 5000, non: 10000 },
+          other: { name: '타샵 제거', member: 10000, non: 15000 }
+        };
+        var BASE = {
+          care: { name: '케어 + 영양제', member: 20000, non: 23000 },
+          gel: { name: '기본 젤네일', member: 30000, non: 35000, extra: true },
+          kids: { name: '키즈네일', member: 20000, non: 20000 }
+        };
+        var ART_CHECK = {
+          color: { name: '컬러 추가 (3개 이상)', price: 5000 },
+          basecoat: { name: '베이스 바탕 추가', price: 5000 },
+          matte: { name: '무광 (10손)', price: 10000 }
+        };
+        var ART_STEP = {
+          magnet: { name: '자석젤', unit: 2000 },
+          grad: { name: '그라데이션', unit: 2000 },
+          french: { name: '프렌치', unit: 2000 },
+          powder: { name: '파우더', unit: 3000 },
+          glitter: { name: '글리터 그라데이션', unit: 2000 },
+          snow: { name: '눈꽃 아트', unit: 3000 },
+          partsline: { name: '파츠 라인', unit: 6000 },
+          sticker: { name: '스티커 · 파츠', unit: 1000, approx: true },
+          drawing: { name: '드로잉', unit: 3000, approx: true }
+        };
+        var OPT_STEP = {
+          wrap: { name: '랩핑', unit: 5000 },
+          tipext: { name: '팁연장', unit: 10000, extLock: true },
+          gelext: { name: '젤연장', unit: 12000, extLock: true },
+          selfrepair: { name: '자샵 연장 리페어', unit: 1000 },
+          otherrepair: { name: '타샵 연장 리페어', unit: 3000 }
+        };
+
+        var state = {
+          teacher: 'juhui',
+          member: false,
+          event: false,
+          remove: 'none',
+          removeExtra: false,
+          base: 'none',
+          pedi: false,
+          artCheck: { color: false, basecoat: false, matte: false },
+          artStep: { magnet: 0, grad: 0, french: 0, powder: 0, glitter: 0, snow: 0, partsline: 0, sticker: 0, drawing: 0 },
+          optStep: { wrap: 0, tipext: 0, gelext: 0, selfrepair: 0, otherrepair: 0 }
+        };
+
+        function comma(n) {
+          return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+        function won(n, approx) {
+          return comma(n) + '원' + (approx ? '~' : '');
+        }
+        function toArray(list) {
+          return Array.prototype.slice.call(list);
+        }
+
+        var el = {
+          teacherBtns: toArray(panel.querySelectorAll('[data-teacher]')),
+          memberBtns: toArray(panel.querySelectorAll('[data-member]')),
+          eventCard: document.getElementById('estEventCard'),
+          eventCheck: document.getElementById('estEventCheck'),
+          eventDesc: document.getElementById('estEventDesc'),
+          removeBtns: toArray(panel.querySelectorAll('[data-remove]')),
+          removeExtra: document.getElementById('estRemoveExtra'),
+          baseList: document.getElementById('estBaseList'),
+          baseBtns: toArray(panel.querySelectorAll('[data-base]')),
+          baseTag: document.getElementById('estBaseTag'),
+          baseNote: document.getElementById('estBaseNote'),
+          gelSub: document.getElementById('estGelSub'),
+          pedi: document.getElementById('estPedi'),
+          artCheckBtns: toArray(panel.querySelectorAll('[data-artcheck]')),
+          artRows: toArray(panel.querySelectorAll('[data-artstep]')),
+          optRows: toArray(panel.querySelectorAll('[data-optstep]')),
+          optNote: document.getElementById('estOptNote'),
+          meta: document.getElementById('estMeta'),
+          lines: document.getElementById('estLines'),
+          total: document.getElementById('estTotal'),
+          summary: document.getElementById('estSummary'),
+          barTotal: document.getElementById('estBarTotal'),
+          reset: document.getElementById('estReset'),
+          barView: document.getElementById('estBarView'),
+          receipt: document.getElementById('estReceipt')
+        };
+
+        function extEventOn() {
+          return state.event && TEACHERS[state.teacher].eventType !== 'art20';
+        }
+
+        function compute() {
+          var t = TEACHERS[state.teacher];
+          var extEvent = state.event && t.eventType !== 'art20';
+          var pct = 0;
+          if (state.event) {
+            if (t.eventType === 'ext10') pct = 10;
+            else if (t.eventType === 'art20') pct = 20;
+          }
+
+          var approx = false;
+          var main = [];
+          var art = [];
+          var opt = [];
+          var r;
+
+          if (state.remove !== 'none') {
+            r = REMOVE[state.remove];
+            main.push({ label: r.name + (state.member ? ' (회원)' : ' (비회원)'), amount: state.member ? r.member : r.non });
+          }
+          if (state.removeExtra) {
+            main.push({ label: '연장·파츠·하드젤 제거 추가금', amount: 5000, approx: true });
+            approx = true;
+          }
+          if (!extEvent && state.base !== 'none') {
+            r = BASE[state.base];
+            var baseAmt = state.member ? r.member : r.non;
+            if (r.extra) baseAmt += t.extra;
+            main.push({ label: r.name, amount: baseAmt });
+          }
+          if (state.pedi) main.push({ label: '페디', amount: 10000 });
+
+          var artTotal = 0;
+          var artApprox = false;
+          Object.keys(ART_CHECK).forEach(function (k) {
+            if (state.artCheck[k]) {
+              art.push({ label: ART_CHECK[k].name, amount: ART_CHECK[k].price });
+              artTotal += ART_CHECK[k].price;
+            }
+          });
+          Object.keys(ART_STEP).forEach(function (k) {
+            var c = state.artStep[k];
+            if (c > 0) {
+              var d = ART_STEP[k];
+              var amt = d.unit * c;
+              art.push({ label: d.name + ' ' + c + (d.approx ? '개' : '손'), amount: amt, approx: !!d.approx });
+              artTotal += amt;
+              if (d.approx) { artApprox = true; approx = true; }
+            }
+          });
+
+          Object.keys(OPT_STEP).forEach(function (k) {
+            var c = state.optStep[k];
+            if (c > 0) {
+              var o = OPT_STEP[k];
+              opt.push({ label: o.name + ' ' + c + '손', amount: o.unit * c });
+            }
+          });
+
+          var eventLine = null;
+          if (extEvent) eventLine = { label: '1월 이벤트 · 열손연장 (10손)', amount: 60000 };
+
+          var discount = 0;
+          if (pct > 0 && artTotal > 0) discount = Math.floor((artTotal * pct) / 1000) * 10;
+
+          var subtotal = artTotal;
+          main.forEach(function (it) { subtotal += it.amount; });
+          opt.forEach(function (it) { subtotal += it.amount; });
+          if (eventLine) subtotal += eventLine.amount;
+
+          return {
+            t: t, extEvent: extEvent, pct: pct, main: main, art: art, opt: opt, eventLine: eventLine,
+            artTotal: artTotal, artApprox: artApprox, discount: discount,
+            total: subtotal - discount, approx: approx
+          };
+        }
+
+        function render() {
+          var t = TEACHERS[state.teacher];
+          var extEvent = extEventOn();
+
+          el.teacherBtns.forEach(function (b) {
+            var on = b.getAttribute('data-teacher') === state.teacher;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.classList.toggle('is-active', on);
+          });
+          el.memberBtns.forEach(function (b) {
+            var on = (b.getAttribute('data-member') === '1') === state.member;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.classList.toggle('is-active', on);
+          });
+
+          el.eventCheck.checked = state.event;
+          el.eventCard.classList.toggle('is-on', state.event);
+          el.eventDesc.textContent = t.eventDesc;
+
+          if (extEvent) {
+            state.base = 'none';
+            state.optStep.tipext = 0;
+            state.optStep.gelext = 0;
+          }
+          el.baseTag.hidden = !extEvent;
+          el.baseNote.hidden = !extEvent;
+          el.optNote.hidden = !extEvent;
+          el.baseList.classList.toggle('is-locked', extEvent);
+
+          el.baseBtns.forEach(function (b) {
+            var on = !extEvent && b.getAttribute('data-base') === state.base;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.classList.toggle('is-active', on);
+            b.disabled = extEvent;
+          });
+
+          el.removeBtns.forEach(function (b) {
+            var on = b.getAttribute('data-remove') === state.remove;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.classList.toggle('is-active', on);
+          });
+
+          toArray(panel.querySelectorAll('.opt-price-pair')).forEach(function (pair) {
+            toArray(pair.querySelectorAll('.pair-row')).forEach(function (pr) {
+              var tier = pr.getAttribute('data-tier');
+              pr.classList.toggle('is-on', tier === (state.member ? 'member' : 'non'));
+            });
+          });
+          var carePair = panel.querySelector('[data-base="care"] .opt-price-pair');
+          if (carePair) {
+            carePair.querySelector('[data-tier="member"]').textContent = '회원 ' + comma(BASE.care.member) + '원';
+            carePair.querySelector('[data-tier="non"]').textContent = '비회원 ' + comma(BASE.care.non) + '원';
+          }
+          var gelPair = panel.querySelector('[data-base="gel"] .opt-price-pair');
+          if (gelPair) {
+            gelPair.querySelector('[data-tier="member"]').textContent = '회원 ' + comma(BASE.gel.member + t.extra) + '원';
+            gelPair.querySelector('[data-tier="non"]').textContent = '비회원 ' + comma(BASE.gel.non + t.extra) + '원';
+          }
+          el.gelSub.hidden = !(t.extra > 0);
+          el.gelSub.textContent = '+' + comma(t.extra) + '원 포함 (' + t.name + ')';
+
+          el.removeExtra.setAttribute('aria-pressed', state.removeExtra ? 'true' : 'false');
+          el.pedi.setAttribute('aria-pressed', state.pedi ? 'true' : 'false');
+
+          el.artCheckBtns.forEach(function (b) {
+            var on = !!state.artCheck[b.getAttribute('data-artcheck')];
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.classList.toggle('is-active', on);
+          });
+
+          el.artRows.forEach(function (row) {
+            var k = row.getAttribute('data-artstep');
+            var d = ART_STEP[k];
+            var c = state.artStep[k];
+            row.querySelector('.step-count').textContent = c;
+            row.querySelector('.step-amt').textContent = won(d.unit * c, !!d.approx && c > 0);
+            row.classList.toggle('has-count', c > 0);
+          });
+
+          el.optRows.forEach(function (row) {
+            var k = row.getAttribute('data-optstep');
+            var d = OPT_STEP[k];
+            var c = state.optStep[k];
+            var blocked = extEvent && !!d.extLock;
+            row.classList.toggle('is-blocked', blocked);
+            row.classList.toggle('has-count', c > 0);
+            row.querySelector('.step-count').textContent = c;
+            row.querySelector('.step-amt').textContent = won(d.unit * c, false);
+            toArray(row.querySelectorAll('[data-step]')).forEach(function (btn) {
+              btn.disabled = blocked;
+            });
+          });
+
+          // Receipt
+          var res = compute();
+          el.meta.textContent = '담당: ' + t.name + ' · ' + (state.member ? '회원' : '비회원') + ' · 1월 이벤트: ' + (state.event ? t.eventDesc : '미적용');
+
+          el.lines.textContent = '';
+          var addLine = function (label, amountText, cls) {
+            var div = document.createElement('div');
+            div.className = 'r-line' + (cls ? ' ' + cls : '');
+            var lab = document.createElement('span');
+            lab.className = 'r-label';
+            lab.textContent = label;
+            var amt = document.createElement('span');
+            amt.className = 'r-amt';
+            amt.textContent = amountText;
+            div.appendChild(lab);
+            div.appendChild(amt);
+            el.lines.appendChild(div);
+          };
+
+          res.main.forEach(function (it) { addLine(it.label, won(it.amount, it.approx)); });
+          res.art.forEach(function (it) { addLine(it.label, won(it.amount, it.approx)); });
+          if (res.artTotal > 0) addLine('아트 소계', won(res.artTotal, res.artApprox), 'r-sub');
+          res.opt.forEach(function (it) { addLine(it.label, won(it.amount, false)); });
+          if (res.eventLine) addLine(res.eventLine.label, won(res.eventLine.amount, false), 'r-event');
+          if (res.discount > 0) addLine('1월 이벤트 할인 (아트 ' + res.pct + '%)', '−' + won(res.discount, res.artApprox), 'r-discount');
+
+          if (!el.lines.children.length) {
+            var empty = document.createElement('div');
+            empty.className = 'r-empty';
+            empty.textContent = '아직 선택한 시술이 없어요. 위에서 시술을 골라 보세요.';
+            el.lines.appendChild(empty);
+          }
+
+          var totalText = won(res.total, res.approx);
+          el.total.textContent = totalText;
+          el.barTotal.textContent = totalText;
+
+          var picked = [];
+          res.main.forEach(function (it) { picked.push(it.label + ' ' + won(it.amount, it.approx)); });
+          res.art.forEach(function (it) { picked.push(it.label + ' ' + won(it.amount, it.approx)); });
+          res.opt.forEach(function (it) { picked.push(it.label + ' ' + won(it.amount, false)); });
+          if (res.eventLine) picked.push(res.eventLine.label + ' ' + won(res.eventLine.amount, false));
+
+          var lines = [];
+          lines.push('담당: ' + t.name);
+          lines.push('회원: ' + (state.member ? '회원' : '비회원'));
+          lines.push('1월 이벤트: ' + (state.event ? t.eventDesc : '미적용'));
+          lines.push('항목: ' + (picked.length ? picked.join(' / ') : '없음'));
+          if (res.artTotal > 0) lines.push('아트 소계: ' + won(res.artTotal, res.artApprox));
+          if (res.discount > 0) lines.push('할인: 아트 ' + res.pct + '% −' + won(res.discount, res.artApprox));
+          lines.push('예상 금액: ' + totalText);
+          lines.push('※ 현금가 기준 · 실제 아트 난이도 및 파츠 크기에 따라 달라질 수 있습니다.');
+          el.summary.value = lines.join('\n');
+          el.summary.style.height = 'auto';
+          el.summary.style.height = Math.max(el.summary.scrollHeight + 2, 96) + 'px';
+        }
+
+        el.teacherBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.teacher = b.getAttribute('data-teacher');
+            render();
+          });
+        });
+        el.memberBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.member = b.getAttribute('data-member') === '1';
+            render();
+          });
+        });
+        el.eventCheck.addEventListener('change', function () {
+          state.event = el.eventCheck.checked;
+          render();
+        });
+        el.removeBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.remove = b.getAttribute('data-remove');
+            render();
+          });
+        });
+        el.removeExtra.addEventListener('click', function () {
+          state.removeExtra = !state.removeExtra;
+          render();
+        });
+        el.baseBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (extEventOn()) return;
+            state.base = b.getAttribute('data-base');
+            render();
+          });
+        });
+        el.pedi.addEventListener('click', function () {
+          state.pedi = !state.pedi;
+          render();
+        });
+        el.artCheckBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var k = b.getAttribute('data-artcheck');
+            state.artCheck[k] = !state.artCheck[k];
+            render();
+          });
+        });
+
+        var bindSteps = function (rows, map, attr) {
+          rows.forEach(function (row) {
+            var k = row.getAttribute(attr);
+            toArray(row.querySelectorAll('[data-step]')).forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                if (btn.disabled) return;
+                var mode = btn.getAttribute('data-step');
+                map[k] = mode === 'max' ? 10 : Math.max(0, Math.min(10, map[k] + parseInt(mode, 10)));
+                render();
+              });
+            });
+          });
+        };
+        bindSteps(el.artRows, state.artStep, 'data-artstep');
+        bindSteps(el.optRows, state.optStep, 'data-optstep');
+
+        el.reset.addEventListener('click', function () {
+          state.teacher = 'juhui';
+          state.member = false;
+          state.event = false;
+          state.remove = 'none';
+          state.removeExtra = false;
+          state.base = 'none';
+          state.pedi = false;
+          Object.keys(state.artCheck).forEach(function (k) { state.artCheck[k] = false; });
+          Object.keys(state.artStep).forEach(function (k) { state.artStep[k] = 0; });
+          Object.keys(state.optStep).forEach(function (k) { state.optStep[k] = 0; });
+          render();
+        });
+
+        el.barView.addEventListener('click', function () {
+          if (!el.receipt) return;
+          try {
+            el.receipt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } catch (e) {
+            window.scrollTo(0, el.receipt.getBoundingClientRect().top + window.pageYOffset - 74);
+          }
+        });
+
+        estRenderEstimate = render;
+        render();
+      })();
     })();
   </script>
 </body>
