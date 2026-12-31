@@ -1527,6 +1527,29 @@
     font-weight: 800;
   }
 
+  .step-excl {
+    display: inline;
+    margin-left: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(102, 81, 86, 0.72);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .step-excl[hidden] {
+    display: none;
+  }
+
+  .step-item.is-excluded {
+    border-color: rgba(102, 81, 86, 0.28);
+    background: var(--surface-soft);
+  }
+
+  .step-item.is-excluded .step-amt {
+    color: var(--ink-muted);
+  }
+
   .step-bottom {
     display: flex;
     align-items: center;
@@ -1719,6 +1742,19 @@
   .r-line.r-discount .r-amt {
     color: var(--ok);
     font-weight: 800;
+  }
+
+  .r-line.r-discount-zero .r-amt {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    white-space: normal;
+    text-align: right;
+    line-height: 1.35;
+  }
+
+  .r-line.r-eligible .r-label::before {
+    content: '↳ ';
   }
 
   .r-empty {
@@ -2197,7 +2233,7 @@
         </div>
         <div class="step-item" data-artstep="magnet">
           <div class="step-top">
-            <span class="step-name">자석젤</span>
+            <span class="step-name">자석젤<span class="step-excl" hidden>(10손 정가·할인 제외)</span></span>
             <span class="step-amt">0원</span>
           </div>
           <div class="step-bottom">
@@ -2212,7 +2248,7 @@
         </div>
         <div class="step-item" data-artstep="grad">
           <div class="step-top">
-            <span class="step-name">그라데이션</span>
+            <span class="step-name">그라데이션<span class="step-excl" hidden>(10손 정가·할인 제외)</span></span>
             <span class="step-amt">0원</span>
           </div>
           <div class="step-bottom">
@@ -2227,7 +2263,7 @@
         </div>
         <div class="step-item" data-artstep="french">
           <div class="step-top">
-            <span class="step-name">프렌치</span>
+            <span class="step-name">프렌치<span class="step-excl" hidden>(10손 정가·할인 제외)</span></span>
             <span class="step-amt">0원</span>
           </div>
           <div class="step-bottom">
@@ -2242,7 +2278,7 @@
         </div>
         <div class="step-item" data-artstep="powder">
           <div class="step-top">
-            <span class="step-name">파우더</span>
+            <span class="step-name">파우더<span class="step-excl" hidden>(10손 정가·할인 제외)</span></span>
             <span class="step-amt">0원</span>
           </div>
           <div class="step-bottom">
@@ -2843,10 +2879,10 @@
         };
         var ART_STEP = {
           matte: { name: '무광', unit: 2000, cap: 10000 },
-          magnet: { name: '자석젤', unit: 2000 },
-          grad: { name: '그라데이션', unit: 2000 },
-          french: { name: '프렌치', unit: 2000 },
-          powder: { name: '파우더', unit: 3000 },
+          magnet: { name: '자석젤', unit: 2000, no10: true },
+          grad: { name: '그라데이션', unit: 2000, no10: true },
+          french: { name: '프렌치', unit: 2000, no10: true },
+          powder: { name: '파우더', unit: 3000, no10: true },
           sticker: { name: '스티커 · 파츠', unit: 1000, approx: true },
           drawing: { name: '드로잉', unit: 3000, approx: true }
         };
@@ -2945,10 +2981,14 @@
 
           var artTotal = 0;
           var artApprox = false;
+          var eligibleArt = 0;
+          var eligibleApprox = false;
+          var excludedArt = 0;
           Object.keys(ART_CHECK).forEach(function (k) {
             if (state.artCheck[k]) {
               art.push({ label: ART_CHECK[k].name, amount: ART_CHECK[k].price });
               artTotal += ART_CHECK[k].price;
+              eligibleArt += ART_CHECK[k].price;
             }
           });
           Object.keys(ART_STEP).forEach(function (k) {
@@ -2956,8 +2996,16 @@
             if (c > 0) {
               var d = ART_STEP[k];
               var amt = d.cap ? Math.min(d.unit * c, d.cap) : d.unit * c;
-              art.push({ label: d.name + ' ' + c + (d.approx ? '개' : '손'), amount: amt, approx: !!d.approx });
+              // 가은 실장 아트 10% 이벤트: 자석젤·그라데이션·프렌치·파우더는 정확히 10손일 때 세트 정가(할인 제외)
+              var excluded = pct === 10 && d.no10 && c === 10;
+              art.push({ label: d.name + ' ' + c + (d.approx ? '개' : '손'), amount: amt, approx: !!d.approx, excluded: excluded });
               artTotal += amt;
+              if (excluded) {
+                excludedArt += amt;
+              } else {
+                eligibleArt += amt;
+                if (d.approx) eligibleApprox = true;
+              }
               if (d.approx) { artApprox = true; approx = true; }
             }
           });
@@ -2974,7 +3022,7 @@
           if (extEvent) eventLine = { label: '1월 이벤트 · 열손연장 (10손)', amount: 60000 };
 
           var discount = 0;
-          if (pct > 0 && artTotal > 0) discount = Math.floor((artTotal * pct) / 1000) * 10;
+          if (pct > 0 && eligibleArt > 0) discount = Math.floor((eligibleArt * pct) / 1000) * 10;
 
           var subtotal = artTotal;
           main.forEach(function (it) { subtotal += it.amount; });
@@ -2983,7 +3031,8 @@
 
           return {
             t: t, extEvent: extEvent, pct: pct, main: main, art: art, opt: opt, eventLine: eventLine,
-            artTotal: artTotal, artApprox: artApprox, discount: discount,
+            artTotal: artTotal, artApprox: artApprox, eligibleArt: eligibleArt, eligibleApprox: eligibleApprox,
+            excludedArt: excludedArt, hasExcluded: excludedArt > 0, discount: discount,
             total: subtotal - discount, approx: approx
           };
         }
@@ -3045,14 +3094,23 @@
             b.classList.toggle('is-active', on);
           });
 
+          var artPct = 0;
+          if (state.event) {
+            if (t.eventType === 'ext10') artPct = 10;
+            else if (t.eventType === 'art20') artPct = 20;
+          }
           el.artRows.forEach(function (row) {
             var k = row.getAttribute('data-artstep');
             var d = ART_STEP[k];
             var c = state.artStep[k];
             var amt = d.cap ? Math.min(d.unit * c, d.cap) : d.unit * c;
+            var excl = artPct === 10 && !!d.no10 && c === 10;
             row.querySelector('.step-count').textContent = c;
             row.querySelector('.step-amt').textContent = won(amt, !!d.approx && c > 0);
             row.classList.toggle('has-count', c > 0);
+            row.classList.toggle('is-excluded', excl);
+            var tag = row.querySelector('.step-excl');
+            if (tag) tag.hidden = !excl;
           });
 
           el.optRows.forEach(function (row) {
@@ -3091,9 +3149,14 @@
           res.main.forEach(function (it) { addLine(it.label, won(it.amount, it.approx)); });
           res.art.forEach(function (it) { addLine(it.label, won(it.amount, it.approx)); });
           if (res.artTotal > 0) addLine('아트 소계', won(res.artTotal, res.artApprox), 'r-sub');
+          if (res.hasExcluded) addLine('할인 대상 아트', won(res.eligibleArt, res.eligibleApprox), 'r-sub r-eligible');
           res.opt.forEach(function (it) { addLine(it.label, won(it.amount, false)); });
           if (res.eventLine) addLine(res.eventLine.label, won(res.eventLine.amount, false), 'r-event');
-          if (res.discount > 0) addLine('1월 이벤트 할인 (아트 ' + res.pct + '%)', '−' + won(res.discount, res.artApprox), 'r-discount');
+          if (res.discount > 0) {
+            addLine('1월 이벤트 할인 (아트 ' + res.pct + '%)', '−' + won(res.discount, res.eligibleApprox), 'r-discount');
+          } else if (res.pct > 0 && res.hasExcluded) {
+            addLine('1월 이벤트 할인 (아트 ' + res.pct + '%)', '0원 (10손 정가 제외)', 'r-discount r-discount-zero');
+          }
 
           if (!el.lines.children.length) {
             var empty = document.createElement('div');
@@ -3117,7 +3180,9 @@
           lines.push('1월 이벤트: ' + (state.event ? t.eventDesc : '미적용'));
           lines.push('항목: ' + (picked.length ? picked.join(' / ') : '없음'));
           if (res.artTotal > 0) lines.push('아트 소계: ' + won(res.artTotal, res.artApprox));
-          if (res.discount > 0) lines.push('할인: 아트 ' + res.pct + '% −' + won(res.discount, res.artApprox));
+          if (res.hasExcluded) lines.push('할인 대상 아트: ' + won(res.eligibleArt, res.eligibleApprox));
+          if (res.discount > 0) lines.push('할인: 아트 ' + res.pct + '% −' + won(res.discount, res.eligibleApprox));
+          else if (res.pct > 0 && res.hasExcluded) lines.push('할인: 아트 ' + res.pct + '% 0원 (10손 정가 제외)');
           lines.push('예상 금액: ' + totalText);
           lines.push('※ 현금가 기준 · 실제 아트 난이도 및 파츠 크기에 따라 달라질 수 있습니다.');
           el.summary.value = lines.join('\n');
