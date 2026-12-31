@@ -2048,16 +2048,16 @@
             <span class="radio-dot" aria-hidden="true"></span>
             <span class="opt-name">자샵 제거</span>
             <span class="opt-price opt-price-pair">
-              <span class="pair-row" data-tier="member">회원 5,000원</span>
-              <span class="pair-row" data-tier="non">비회원 10,000원</span>
+              <span class="pair-row" data-cond="with">시술 시 5,000원</span>
+              <span class="pair-row" data-cond="only">제거만 10,000원</span>
             </span>
           </button>
           <button type="button" class="opt-btn" data-remove="other" aria-pressed="false">
             <span class="radio-dot" aria-hidden="true"></span>
             <span class="opt-name">타샵 제거</span>
             <span class="opt-price opt-price-pair">
-              <span class="pair-row" data-tier="member">회원 10,000원</span>
-              <span class="pair-row" data-tier="non">비회원 15,000원</span>
+              <span class="pair-row" data-cond="with">시술 시 10,000원</span>
+              <span class="pair-row" data-cond="only">제거만 20,000원</span>
             </span>
           </button>
         </div>
@@ -2113,11 +2113,6 @@
           <button type="button" class="opt-btn check-opt" data-artcheck="color" aria-pressed="false">
             <span class="check-box" aria-hidden="true">✓</span>
             <span class="opt-name">컬러 추가 (3개 이상)</span>
-            <span class="opt-price">5,000원</span>
-          </button>
-          <button type="button" class="opt-btn check-opt" data-artcheck="basecoat" aria-pressed="false">
-            <span class="check-box" aria-hidden="true">✓</span>
-            <span class="opt-name">베이스 바탕 추가</span>
             <span class="opt-price">5,000원</span>
           </button>
           <button type="button" class="opt-btn check-opt" data-artcheck="matte" aria-pressed="false">
@@ -2185,51 +2180,6 @@
               <span class="step-count">0</span>
               <button type="button" class="step-btn" data-step="1" aria-label="파우더 더하기">+</button>
               <button type="button" class="step-quick" data-step="max" aria-label="파우더 10손으로 채우기">10손</button>
-            </div>
-          </div>
-        </div>
-        <div class="step-item" data-artstep="glitter">
-          <div class="step-top">
-            <span class="step-name">글리터 그라데이션</span>
-            <span class="step-amt">0원</span>
-          </div>
-          <div class="step-bottom">
-            <span class="step-unit">개당 2,000원</span>
-            <div class="step-ctrl">
-              <button type="button" class="step-btn" data-step="-1" aria-label="글리터 그라데이션 빼기">−</button>
-              <span class="step-count">0</span>
-              <button type="button" class="step-btn" data-step="1" aria-label="글리터 그라데이션 더하기">+</button>
-              <button type="button" class="step-quick" data-step="max" aria-label="글리터 그라데이션 10손으로 채우기">10손</button>
-            </div>
-          </div>
-        </div>
-        <div class="step-item" data-artstep="snow">
-          <div class="step-top">
-            <span class="step-name">눈꽃 아트</span>
-            <span class="step-amt">0원</span>
-          </div>
-          <div class="step-bottom">
-            <span class="step-unit">손당 3,000원</span>
-            <div class="step-ctrl">
-              <button type="button" class="step-btn" data-step="-1" aria-label="눈꽃 아트 빼기">−</button>
-              <span class="step-count">0</span>
-              <button type="button" class="step-btn" data-step="1" aria-label="눈꽃 아트 더하기">+</button>
-              <button type="button" class="step-quick" data-step="max" aria-label="눈꽃 아트 10손으로 채우기">10손</button>
-            </div>
-          </div>
-        </div>
-        <div class="step-item" data-artstep="partsline">
-          <div class="step-top">
-            <span class="step-name">파츠 라인</span>
-            <span class="step-amt">0원</span>
-          </div>
-          <div class="step-bottom">
-            <span class="step-unit">손당 6,000원</span>
-            <div class="step-ctrl">
-              <button type="button" class="step-btn" data-step="-1" aria-label="파츠 라인 빼기">−</button>
-              <span class="step-count">0</span>
-              <button type="button" class="step-btn" data-step="1" aria-label="파츠 라인 더하기">+</button>
-              <button type="button" class="step-quick" data-step="max" aria-label="파츠 라인 10손으로 채우기">10손</button>
             </div>
           </div>
         </div>
@@ -2802,8 +2752,8 @@
           yujin: { name: '유진쌤', extra: 0, eventType: 'art20', eventDesc: '아트 20% 할인' }
         };
         var REMOVE = {
-          self: { name: '자샵 제거', member: 5000, non: 10000 },
-          other: { name: '타샵 제거', member: 10000, non: 15000 }
+          self: { name: '자샵 제거', withService: 5000, only: 10000 },
+          other: { name: '타샵 제거', withService: 10000, only: 20000 }
         };
         var BASE = {
           care: { name: '케어 + 영양제', member: 20000, non: 23000 },
@@ -2812,7 +2762,6 @@
         };
         var ART_CHECK = {
           color: { name: '컬러 추가 (3개 이상)', price: 5000 },
-          basecoat: { name: '베이스 바탕 추가', price: 5000 },
           matte: { name: '무광 (10손)', price: 10000 }
         };
         var ART_STEP = {
@@ -2820,9 +2769,6 @@
           grad: { name: '그라데이션', unit: 2000 },
           french: { name: '프렌치', unit: 2000 },
           powder: { name: '파우더', unit: 3000 },
-          glitter: { name: '글리터 그라데이션', unit: 2000 },
-          snow: { name: '눈꽃 아트', unit: 3000 },
-          partsline: { name: '파츠 라인', unit: 6000 },
           sticker: { name: '스티커 · 파츠', unit: 1000, approx: true },
           drawing: { name: '드로잉', unit: 3000, approx: true }
         };
@@ -2842,8 +2788,8 @@
           removeExtra: false,
           base: 'none',
           pedi: false,
-          artCheck: { color: false, basecoat: false, matte: false },
-          artStep: { magnet: 0, grad: 0, french: 0, powder: 0, glitter: 0, snow: 0, partsline: 0, sticker: 0, drawing: 0 },
+          artCheck: { color: false, matte: false },
+          artStep: { magnet: 0, grad: 0, french: 0, powder: 0, sticker: 0, drawing: 0 },
           optStep: { wrap: 0, tipext: 0, gelext: 0, selfrepair: 0, otherrepair: 0 }
         };
 
@@ -2889,9 +2835,14 @@
           return state.event && TEACHERS[state.teacher].eventType !== 'art20';
         }
 
+        function withServiceOn() {
+          return extEventOn() || state.base !== 'none';
+        }
+
         function compute() {
           var t = TEACHERS[state.teacher];
           var extEvent = state.event && t.eventType !== 'art20';
+          var withService = extEventOn() || state.base !== 'none';
           var pct = 0;
           if (state.event) {
             if (t.eventType === 'ext10') pct = 10;
@@ -2906,7 +2857,7 @@
 
           if (state.remove !== 'none') {
             r = REMOVE[state.remove];
-            main.push({ label: r.name + (state.member ? ' (회원)' : ' (비회원)'), amount: state.member ? r.member : r.non });
+            main.push({ label: r.name + (withService ? ' (시술 포함)' : ' (제거만)'), amount: withService ? r.withService : r.only });
           }
           if (state.removeExtra) {
             main.push({ label: '연장·파츠·하드젤 제거 추가금', amount: 5000, approx: true });
@@ -3007,10 +2958,13 @@
             b.classList.toggle('is-active', on);
           });
 
+          var withServiceNow = withServiceOn();
           toArray(panel.querySelectorAll('.opt-price-pair')).forEach(function (pair) {
             toArray(pair.querySelectorAll('.pair-row')).forEach(function (pr) {
               var tier = pr.getAttribute('data-tier');
-              pr.classList.toggle('is-on', tier === (state.member ? 'member' : 'non'));
+              if (tier) pr.classList.toggle('is-on', tier === (state.member ? 'member' : 'non'));
+              var cond = pr.getAttribute('data-cond');
+              if (cond) pr.classList.toggle('is-on', cond === (withServiceNow ? 'with' : 'only'));
             });
           });
           var carePair = panel.querySelector('[data-base="care"] .opt-price-pair');
