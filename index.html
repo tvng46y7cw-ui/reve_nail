@@ -2132,8 +2132,7 @@
       </div>
 
       <div class="est-block est-rule">
-        <h3 class="est-head">② 기본 시술 <span class="tag" id="estBaseTag" hidden>연장 이벤트 포함</span></h3>
-        <p class="est-note" id="estBaseNote" hidden>1월 열손연장 이벤트에 기본 젤이 포함되어 있어요. 기본 시술은 ‘연장 이벤트 포함’으로 계산되며, 기본 젤·케어를 따로 고르지 않으셔도 돼요.</p>
+        <h3 class="est-head">② 기본 시술</h3>
         <div class="opt-list" id="estBaseList">
           <button type="button" class="opt-btn is-active" data-base="none" aria-pressed="true">
             <span class="radio-dot" aria-hidden="true"></span>
@@ -2890,8 +2889,6 @@
           removeRows: toArray(panel.querySelectorAll('[data-removestep]')),
           baseList: document.getElementById('estBaseList'),
           baseBtns: toArray(panel.querySelectorAll('[data-base]')),
-          baseTag: document.getElementById('estBaseTag'),
-          baseNote: document.getElementById('estBaseNote'),
           gelSub: document.getElementById('estGelSub'),
           gelPrice: document.getElementById('estGelPrice'),
           pedi: document.getElementById('estPedi'),
@@ -2939,7 +2936,7 @@
               main.push({ label: d.name + ' ×' + c, amount: d.unit * c });
             }
           });
-          if (!extEvent && state.base !== 'none') {
+          if (state.base !== 'none') {
             r = BASE[state.base];
             var baseAmt = r.amount + (r.extra ? t.extra : 0);
             main.push({ label: r.name, amount: baseAmt });
@@ -3005,20 +3002,16 @@
           el.eventDesc.textContent = t.eventDesc;
 
           if (extEvent) {
-            state.base = 'none';
             state.optStep.tipext = 0;
             state.optStep.gelext = 0;
           }
-          el.baseTag.hidden = !extEvent;
-          el.baseNote.hidden = !extEvent;
           el.optNote.hidden = !extEvent;
-          el.baseList.classList.toggle('is-locked', extEvent);
 
           el.baseBtns.forEach(function (b) {
-            var on = !extEvent && b.getAttribute('data-base') === state.base;
+            var on = b.getAttribute('data-base') === state.base;
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
             b.classList.toggle('is-active', on);
-            b.disabled = extEvent;
+            b.disabled = false;
           });
 
           el.removeBtns.forEach(function (b) {
@@ -3150,7 +3143,6 @@
         });
         el.baseBtns.forEach(function (b) {
           b.addEventListener('click', function () {
-            if (extEventOn()) return;
             state.base = b.getAttribute('data-base');
             render();
           });
